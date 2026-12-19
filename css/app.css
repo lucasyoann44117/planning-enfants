@@ -1,0 +1,75 @@
+﻿/* 18/12/2026 (0.52) : style de l'appli des enfants, aux couleurs de la proposition (charte Y&S, jetons.json). */
+
+/* Couleurs reprises de commun\suite\jetons.json */
+:root {
+    --marque: #1F6FE0;        /* bleu des boutons */
+    --marque-doux: #EEF4FD;   /* fond du petit mot */
+    --fond: #F4F7FB;          /* fond de page */
+    --surface: #FFFFFF;       /* fond des cartes */
+    --texte: #14213D;         /* texte principal */
+    --texte-doux: #4B5A75;    /* texte secondaire */
+    --trait: #DCE3EE;         /* bordures */
+    --succes: #0F7B45;        /* vert : chez papa */
+    --succes-doux: #E6F4EC;   /* fond de la pastille */
+    --barre: #0E3470;         /* barre du haut */
+}
+
+/* Page entière : police façon téléphone, sans marge */
+html, body { margin: 0; background: var(--fond); color: var(--texte); font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+
+/* Contenu : largeur de téléphone, centré sur un grand écran */
+.page { max-width: 560px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 24px; margin: 6px 0 4px; }
+.explication { color: var(--texte-doux); margin: 0 0 16px; }
+
+/* Messages (chargement, erreur) et confirmation d'envoi */
+.message { padding: 40px 18px; text-align: center; color: var(--texte-doux); font-size: 17px; }
+.confirmation { background: var(--succes-doux); color: var(--succes); border-radius: 10px; padding: 10px 14px; font-weight: 600; }
+
+/* Une carte par jour ; liseré vert chez papa, gris chez maman */
+.jour { background: var(--surface); border: 1px solid var(--trait); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.jour.papa { border-left: 6px solid var(--succes); }
+.jour.maman { border-left: 6px solid var(--trait); }
+.date { font-weight: 700; font-size: 17px; }
+.date::first-letter { text-transform: uppercase; }   /* « Sam. 19 décembre » : majuscule au jour seulement */
+.lieu { color: var(--texte-doux); margin-top: 2px; }
+.pastille { background: var(--succes-doux); color: var(--succes); border-radius: 20px; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+.mot { background: var(--marque-doux); border-radius: 8px; padding: 6px 10px; margin-top: 8px; font-size: 14px; }
+
+/* Les deux boutons, côte à côte, assez grands pour le doigt */
+.boutons { display: flex; gap: 8px; margin-top: 10px; }
+button { flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--marque); background: var(--surface); color: var(--marque); font-size: 15px; font-weight: 600; }
+button.choisi, button.principal { background: var(--marque); color: #fff; }
+button:disabled { opacity: .5; }
+
+/* Le petit mot et « Envoyer à papa » */
+.envoi { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.envoi input { min-height: 40px; border: 1px solid var(--trait); border-radius: 10px; padding: 0 12px; font-size: 15px; }
+
+/* 19/12/2026 (0.56) : la version reste cachée ; la barre est celle de la suite (classe suite-barre, voir suite.css). */
+.version-cachee { display: none; }
+/* La barre est une balise <header> placée dans l'appli : on la fait tenir toute la largeur. */
+.suite-barre { margin: 0; }
+
+/* 18/12/2026 (0.52) : Édition Entreprise (charte Y&S). Nos variables prennent les couleurs de la suite. */
+html[data-gabarit="pro"] {
+    --marque: var(--suite-marque);              /* bleu Y&S des boutons */
+    --marque-doux: var(--suite-surface-2);      /* fond du petit mot */
+    --fond: var(--suite-fond);                  /* fond de page (clair ou sombre selon le téléphone) */
+    --surface: var(--suite-surface);            /* cartes */
+    --texte: var(--suite-texte);                /* texte */
+    --texte-doux: var(--suite-texte-doux);      /* texte secondaire */
+    --trait: var(--suite-trait);                /* bordures */
+    --succes: var(--suite-succes);              /* vert : chez papa */
+    --succes-doux: var(--suite-succes-doux);    /* fond de la pastille */
+}
+/* Formes de la charte : angles moyens, police de la suite. */
+html[data-gabarit="pro"] .jour, html[data-gabarit="pro"] button, html[data-gabarit="pro"] .envoi input { border-radius: var(--suite-r-moyen); }
+html[data-gabarit="pro"] body { font-family: var(--suite-police-texte); }
+html[data-gabarit="pro"] h1 { font-family: var(--suite-police-titre); font-weight: 600; }
+/* Le bouton principal en dégradé bleu, comme dans toute la suite. */
+html[data-gabarit="pro"] button.principal { background: linear-gradient(90deg, var(--suite-bouton-debut), var(--suite-bouton-fin)); border: 0; }
+
+/* Bandeau d'erreur de Blazor, caché tant qu'il n'y a pas d'erreur */
+#blazor-error-ui { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #FBE7E9; padding: 12px; }
+#blazor-error-ui .dismiss { float: right; cursor: pointer; }

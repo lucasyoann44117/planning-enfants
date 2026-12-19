@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- 18/12/2026 (0.52) : page d'accueil de l'appli des enfants. Le C# (Blazor) se charge puis dessine dans <div id="app">. -->
+<!-- 18/12/2026 (0.53) : ces fichiers sont publiés tels quels : aucun prénom ni lieu dans leurs commentaires. -->
+<!-- 19/12/2026 (0.56) : Édition Entreprise fixe, posée ici (data-gabarit) : plus de suite.js, donc plus de lanceur. -->
+<html lang="fr" data-gabarit="pro">
+
+<head>
+    <!-- Accents et taille d'écran de téléphone -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Jamais dans les moteurs de recherche : la page ne sert qu'aux enfants -->
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- La clé ne doit jamais partir vers un autre site (adresse d'origine retirée des liens) -->
+    <meta name="referrer" content="no-referrer" />
+    <!-- Couleur de la barre du téléphone : le bleu nuit de la charte Y&S -->
+    <meta name="theme-color" content="#0E3470" />
+    <title>Mes jours chez papa</title>
+    <!-- Adresse de base de l'appli (remplacée à la publication si elle vit dans un sous-dossier) -->
+    <base href="/planning-enfants/" />
+    <link href="_framework/dotnet.fvp9x7lsmd.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-O3iUS+7CfoNhJ30NIbyNSHIFdPXsmzfr3K91ZOzem9c=" />
+    <!-- 18/12/2026 (0.52) : charte Y&S. suite.css est une copie de E:\claude\commun\suite\genere (ne pas la modifier ici).
+         19/12/2026 (0.56) : suite.js n'est plus chargé : il contient la liste de toutes les applis de la maison et leurs
+         adresses (lanceur). L'appli des enfants garde le style (suite.css) et dessine sa barre elle-même (Home.razor). -->
+    <link rel="stylesheet" href="suite.css" />
+    <!-- Notre feuille de style -->
+    <link rel="stylesheet" href="css/app.css" />
+    <script type="importmap">{
+  "imports": {
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.fvp9x7lsmd.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.fjs3m97uoj.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/dotnet.fvp9x7lsmd.js": "sha256-O3iUS+7CfoNhJ30NIbyNSHIFdPXsmzfr3K91ZOzem9c=",
+    "./_framework/dotnet.js": "sha256-O3iUS+7CfoNhJ30NIbyNSHIFdPXsmzfr3K91ZOzem9c=",
+    "./_framework/dotnet.native.fjs3m97uoj.js": "sha256-xcKQPlbb5mfj5lE1rJKQhShgrlNP8tvn/gGUzhrkuhQ=",
+    "./_framework/dotnet.native.js": "sha256-xcKQPlbb5mfj5lE1rJKQhShgrlNP8tvn/gGUzhrkuhQ=",
+    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
+    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
+  }
+}</script>
+</head>
+
+<body>
+    <!-- Pendant le chargement du C# -->
+    <div id="app"><p class="message">Chargement…</p></div>
+
+    <!-- En cas d'erreur inattendue -->
+    <div id="blazor-error-ui">
+        Un souci est arrivé. <a href="." class="reload">Recharger</a>
+        <span class="dismiss">🗙</span>
+    </div>
+    <!-- Le moteur Blazor (fourni par .NET) -->
+    <script src="_framework/blazor.webassembly.sqtsbfbg9z.js"></script>
+</body>
+
+</html>
